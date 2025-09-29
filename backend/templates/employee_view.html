@@ -1,0 +1,87 @@
+{% extends "layout.html" %} {% block content %} {% load static %}
+<!-- Add jQuery and DataTables CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css"
+/>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+<div class="container my-4">
+  <h2 class="mb-4 text-center">All Employee Details</h2>
+  <div class="table-responsive">
+    <table
+      class="table table-bordered table-striped"
+      id="employeeTable"
+      style="width: 100%"
+    >
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>last name</th>
+          <th>dob</th>
+          <th>phone</th>
+          <th>Employee ID</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>joiningdate</th>
+          <th>Salary</th>
+          <th>status</th>
+          <th>gender</th>
+          <th>panId</th>
+          <th>aadharId</th>
+          <th>Delete</th>
+          <th>Edit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emp in emps %}
+        <tr>
+          <td>{{ emp.first_name }}</td>
+          <td>{{ emp.last_name }}</td>
+          <td>{{ emp.dob }}</td>
+          <td>{{ emp.phone }}</td>
+          <td>{{ emp.employee_id }}</td>
+          <td>{{ emp.department }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.join_date }}</td>
+          <td>{{ emp.salary }}</td>
+          <td>{{ emp.status }}</td>
+          <td>{{emp.gender}}</td>
+          <td>{{emp.pan}}</td>
+          <td>{{emp.adhaar}}</td>
+          <td>
+            <a
+              class="btn btn-danger"
+              href="{% url 'employee_delete' emp.employee_id%}"
+              >Delete</a
+            >
+          </td>
+          <td>
+            <a
+              class="btn btn-primary"
+              href="{% url 'employee_edit' emp.employee_id%}"
+              >Edit</a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $("#employeeTable").DataTable({
+      pageLength: 10,
+      responsive: true,
+    });
+  });
+</script>
+{% endblock content %}

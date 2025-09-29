@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# Django
+*.pot
+*.pyc
+db.sqlite3
+media/
+
+# Migrations
+*/migrations/__pycache__/
+*/migrations/*.py
+
+# Environment
+.env
+venv/
+ENV/
+env/
+*.env
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Static files (if collected)
+staticfiles/

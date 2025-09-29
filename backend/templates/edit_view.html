@@ -1,0 +1,157 @@
+{% extends 'layout.html' %} {% load static %} {% block content %}
+<div class="container mt-2">
+  <h2 class="mb-4 text-center">Edit Employee Details</h2>
+  <form method="post" id="empForm" class="row g-3">
+    {{ emp }} {% csrf_token %}
+    <div class="col-md-3">
+      <label for="FirstName" class="form-label">First Name</label>
+      <input
+        type="text"
+        class="form-control"
+        name="FirstName"
+        id="FirstName"
+        value="{{ emp.first_name }}"
+      />
+    </div>
+    <div class="col-md-3">
+      <label for="LastName" class="form-label">Last Name</label>
+      <input
+        type="text"
+        class="form-control"
+        name="LastName"
+        id="LastName"
+        value="{{ emp.last_name}}"
+      />
+    </div>
+    <div class="col-md-3">
+      <label for="dob" class="form-label">Date of Birth</label>
+      <input
+        type="date"
+        class="form-control"
+        name="dob"
+        id="dob"
+        value="{{ emp.dob }}"
+      />
+    </div>
+    <div class="col-md-3">
+      <label for="Contact" class="form-label">Contact Number</label>
+      <input
+        type="tel"
+        class="form-control"
+        pattern="[6-9]{1}[0-9]{9}"
+        name="Contact"
+        id="Contact"
+        value="{{ emp.phone }}"
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="employeID" class="form-label">Employee ID</label>
+      <input
+        type="text"
+        class="form-control"
+        pattern="EMP[0-9]{4}"
+        name="employeID"
+        id="employeID"
+        value="{{ emp.employee_id }}"
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="departmentId" class="form-label">Department</label>
+      <select class="form-select" name="departmentId" id="departmentId">
+        <option disabled {% if not emp.department %}selected{% endif %}>Please Select a Department</option>
+        <option value="HR" {% if emp.department == "HR" %}selected{% endif %}>HR</option>
+        <option value="IT" {% if emp.department == "IT" %}selected{% endif %}>IT</option>
+        <option value="Sales" {% if emp.department == "Sales" %}selected{% endif %}>Sales</option>
+        <option value="Finance" {% if emp.department == "Finance" %}selected{% endif %}>Finance</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        name="email"
+        id="email"
+        value="{{ emp.email}}"
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="joiningdate" class="form-label">Joining Date</label>
+      <input
+        type="date"
+        class="form-control"
+        name="joiningdate"
+        id="joiningdate"
+        min="2010-01-01"
+        max="2025-12-31"
+        value="{{ emp.join_date }}"
+        required
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="Salary" class="form-label">Salary</label>
+      <input
+        type="text"
+        class="form-control"
+        pattern="^[0-9]+.?[0-9]+$"
+        name="Salary"
+        id="Salary"
+        value="{{ emp.salary }}"
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="managerId" class="form-label">Manager ID</label>
+      <input
+        type="text"
+        class="form-control"
+        pattern="EMP[0-9]{4}"
+        name="managerId"
+        id="managerId"
+        value="{{ emp.manager_id }}"
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="Status" class="form-label">Employment Status</label>
+      <select class="form-select" name="Status" id="Status">
+      <option disabled {% if not emp.status %}selected{% endif %}>Select Status</option>
+      <option value="Active" {% if emp.status == "Active" %}selected{% endif %}>Active</option>
+      <option value="InActive" {% if emp.status == "InActive" %}selected{% endif %}>InActive</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="Gender" class="form-label">Gender</label>
+      <select class="form-select" name="Gender" id="Gender">
+      <option disabled {% if not emp.gender %}selected{% endif %}>Select Gender</option>
+      <option value="Male" {% if emp.gender == "Male" %}selected{% endif %}>Male</option>
+      <option value="Female" {% if emp.gender == "Female" %}selected{% endif %}>Female</option>
+      <option value="Other" {% if emp.gender == "Other" %}selected{% endif %}>Other</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="panId" class="form-label">PAN ID</label>
+      <input
+        type="text"
+        class="form-control"
+        name="panId"
+        id="panId"
+        pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+        value="{{ emp.pan }}"
+      />
+    </div>
+    <div class="col-md-6">
+      <label for="AadharId" class="form-label">Aadhar ID</label>
+      <input
+        type="text"
+        class="form-control"
+        name="AadharId"
+        id="AadharId"
+        pattern="^[0-9]{12}$"
+        value="{{ emp.adhaar }}"
+      />
+    </div>
+    <div class="col-12 text-center">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</div>
+{% endblock content %}
