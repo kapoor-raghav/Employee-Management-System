@@ -1,1 +1,7 @@
-# Employee Management System
+# installation and Initial steps to install django
+- 
+
+
+# Structural Understanding of the django
+
+![alt text](../layout.jpg)
