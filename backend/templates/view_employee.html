@@ -1,0 +1,55 @@
+{% extends "layout.html" %} {% block content %}
+
+<h2>Search Employee</h2>
+<form method="POST">
+  {% csrf_token %}
+
+  <input
+    type="text"
+    name="employee_id"
+    placeholder="Enter Employee ID"
+    required
+  />
+
+  <button type="submit">Search Employee</button>
+</form>
+
+{% if emp %}
+
+<table class="table table-bordered table-striped mt-4">
+  <tr>
+    <th>First Name</th>
+    <th>last name</th>
+    <th>dob</th>
+    <th>phone</th>
+    <th>Employee ID</th>
+    <th>Department</th>
+    <th>Email</th>
+    <th>joiningdate</th>
+    <th>Salary</th>
+    <th>status</th>
+    <th>gender</th>
+    <th>panId</th>
+    <th>aadharId</th>
+    {% comment %}
+    <th>Delete</th>
+    <th>Edit</th>
+    {% endcomment %}
+  </tr>
+  <tr>
+    <td>{{ emp.first_name }}</td>
+    <td>{{ emp.last_name }}</td>
+    <td>{{ emp.dob }}</td>
+    <td>{{ emp.phone }}</td>
+    <td>{{ emp.employee_id }}</td>
+    <td>{{ emp.department }}</td>
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.join_date }}</td>
+    <td>{{ emp.salary }}</td>
+    <td>{{ emp.status }}</td>
+    <td>{{emp.gender}}</td>
+    <td>{{emp.pan}}</td>
+    <td>{{emp.aadhaar}}</td>
+  </tr>
+</table>
+{% endif %} {% endblock content %}
